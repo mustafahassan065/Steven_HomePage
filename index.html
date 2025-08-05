@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steven Hershkowitz - Personal Trainer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1b4e 50%, #1a1a1a 100%);
+        }
+        
+        .gold-gradient {
+            background: linear-gradient(135deg, #ffd700 0%, #ffb347 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hover-glow:hover {
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.4); }
+            50% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.8); }
+        }
+        
+        .slide-in {
+            animation: slideIn 1s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1.5s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Mobile Menu Styles */
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen text-white">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-black bg-opacity-50 backdrop-blur-md">
+        <div class="container mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
+            <div class="text-xl sm:text-2xl font-bold gold-gradient">Steven Hershkowitz</div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="hover:text-yellow-400 transition-colors">Home</a>
+                <a href="#about" class="hover:text-yellow-400 transition-colors">About</a>
+                <a href="#services" class="hover:text-yellow-400 transition-colors">Services</a>
+                <a href="#contact" class="hover:text-yellow-400 transition-colors">Contact</a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-white focus:outline-none" id="mobile-menu-btn">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu md:hidden fixed top-0 left-0 w-full h-screen bg-black bg-opacity-95 backdrop-blur-md" id="mobile-menu">
+            <div class="flex flex-col items-center justify-center h-full space-y-8">
+                <button class="absolute top-6 right-6 text-white focus:outline-none" id="mobile-menu-close">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+                <a href="#home" class="text-2xl hover:text-yellow-400 transition-colors mobile-menu-link">Home</a>
+                <a href="#about" class="text-2xl hover:text-yellow-400 transition-colors mobile-menu-link">About</a>
+                <a href="#services" class="text-2xl hover:text-yellow-400 transition-colors mobile-menu-link">Services</a>
+                <a href="#contact" class="text-2xl hover:text-yellow-400 transition-colors mobile-menu-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                 alt="Modern gym equipment" 
+                 class="w-full h-full object-cover">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-r from-black via-black/50 to-black opacity-80"></div>
+        
+        <!-- Background Animation Elements -->
+        <div class="absolute top-20 left-4 sm:left-10 w-16 h-16 sm:w-20 sm:h-20 bg-yellow-400 rounded-full opacity-10 floating"></div>
+        <div class="absolute bottom-20 right-4 sm:right-10 w-20 h-20 sm:w-32 sm:h-32 bg-yellow-400 rounded-full opacity-10 floating" style="animation-delay: 1s;"></div>
+        <div class="absolute top-1/2 left-1/6 sm:left-1/4 w-12 h-12 sm:w-16 sm:h-16 bg-yellow-400 rounded-full opacity-10 floating" style="animation-delay: 2s;"></div>
+        
+        <div class="container mx-auto px-4 sm:px-6 text-center relative z-10">
+            <div class="slide-in">
+                <h1 class="text-4xl sm:text-6xl md:text-8xl font-black mb-6 leading-tight">
+                    ACHIEVE YOUR
+                    <span class="gold-gradient block">FITNESS GOALS</span>
+                </h1>
+            </div>
+            
+            <div class="fade-in" style="animation-delay: 0.5s;">
+                <p class="text-lg sm:text-xl md:text-2xl mb-8 max-w-4xl mx-auto leading-relaxed px-2">
+                    Transform your body and mind with 30+ years of expert guidance in free weights, resistance bands, and bodyweight training
+                </p>
+            </div>
+            
+            <div class="fade-in flex flex-wrap justify-center gap-3 sm:gap-4 mb-8 sm:mb-12 px-2" style="animation-delay: 1s;">
+                <div class="flex items-center bg-green-600 bg-opacity-20 px-4 sm:px-6 py-2 sm:py-3 rounded-full text-sm sm:text-base">
+                    <i class="fas fa-dumbbell text-yellow-400 mr-2 sm:mr-3"></i>
+                    <span>Muscle Gain</span>
+                </div>
+                <div class="flex items-center bg-red-600 bg-opacity-20 px-4 sm:px-6 py-2 sm:py-3 rounded-full text-sm sm:text-base">
+                    <i class="fas fa-fire text-yellow-400 mr-2 sm:mr-3"></i>
+                    <span>Weight Loss</span>
+                </div>
+                <div class="flex items-center bg-blue-600 bg-opacity-20 px-4 sm:px-6 py-2 sm:py-3 rounded-full text-sm sm:text-base">
+                    <i class="fas fa-heart text-yellow-400 mr-2 sm:mr-3"></i>
+                    <span>Resistance Training</span>
+                </div>
+            </div>
+            
+            <div class="fade-in px-4" style="animation-delay: 1.5s;">
+                <button class="bg-gradient-to-r from-yellow-400 to-yellow-600 text-black px-8 sm:px-12 py-3 sm:py-4 rounded-full text-lg sm:text-xl font-bold hover-glow pulse-glow transform transition-all duration-300 w-full sm:w-auto">
+                    START YOUR TRANSFORMATION
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 sm:py-20 bg-gradient-to-b from-gray-900 to-black">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <div class="fade-in order-2 lg:order-1">
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6 sm:mb-8">
+                        Meet Your <span class="gold-gradient">Expert Trainer</span>
+                    </h2>
+                    <p class="text-base sm:text-lg mb-4 sm:mb-6 leading-relaxed">
+                        Good day to all! I am Steven Hershkowitz, an online trainer with over 30 years of experience in the fitness industry. I specialize in free weights, resistance bands, and bodyweight training methods that deliver real results.
+                    </p>
+                    <p class="text-base sm:text-lg mb-6 sm:mb-8 leading-relaxed">
+                        Whether you're looking to lose fat, build muscle, or simply get back in shape, I'm here to guide you every step of the way. My proven methods have helped countless clients achieve their fitness dreams.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4 sm:gap-6 mb-6 sm:mb-8">
+                        <div class="text-center p-4 sm:p-6 bg-gray-800 bg-opacity-50 rounded-lg hover-glow">
+                            <div class="text-2xl sm:text-3xl font-bold gold-gradient">30+</div>
+                            <div class="text-gray-300 text-sm sm:text-base">Years Experience</div>
+                        </div>
+                        <div class="text-center p-4 sm:p-6 bg-gray-800 bg-opacity-50 rounded-lg hover-glow">
+                            <div class="text-2xl sm:text-3xl font-bold gold-gradient">1000+</div>
+                            <div class="text-gray-300 text-sm sm:text-base">Happy Clients</div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-sm sm:text-base text-gray-300 mb-6">
+                        <i class="fas fa-star text-yellow-400 mr-2"></i>
+                        Client referrals available upon request
+                    </div>
+                </div>
+                
+                <div class="fade-in order-1 lg:order-2" style="animation-delay: 0.5s;">
+                    <!-- Client Image Placeholder -->
+                    <div class="relative mb-6 sm:mb-8">
+                        <div class="absolute inset-0 bg-gradient-to-r from-yellow-400 to-yellow-600 rounded-2xl transform rotate-3 opacity-20"></div>
+                        <div class="relative overflow-hidden rounded-2xl hover-glow">
+                            <img src="steven2.jpg" 
+                                 alt="Steven Hershkowitz - Personal Trainer" 
+                                 class="w-full h-full sm:h-full lg:h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 right-4">
+                                <div class="text-lg sm:text-xl font-bold gold-gradient">Steven Hershkowitz</div>
+                                <div class="text-xs sm:text-sm text-gray-300">30+ Years Experience</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 sm:py-20 gradient-bg">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12 sm:mb-16 fade-in">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6">
+                    My <span class="gold-gradient">Training Services</span>
+                </h2>
+                <p class="text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto px-4">
+                    Comprehensive fitness solutions tailored to your goals and lifestyle
+                </p>
+            </div>
+            
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <div class="bg-gray-800 bg-opacity-50 p-6 sm:p-8 rounded-2xl hover-glow fade-in">
+                    <div class="text-3xl sm:text-4xl mb-4 sm:mb-6 text-center">
+                        <i class="fas fa-dumbbell text-yellow-400"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold mb-3 sm:mb-4 text-center gold-gradient">Free Weights Training</h3>
+                    <p class="text-gray-300 mb-4 sm:mb-6 text-center text-sm sm:text-base">
+                        Build serious muscle and strength with proven free weight techniques and progressive overload methods.
+                    </p>
+                    <ul class="space-y-2 text-xs sm:text-sm">
+                        <li><i class="fas fa-check text-green-400 mr-2"></i>Compound movements focus</li>
+                        <li><i class="fas fa-check text-green-400 mr-2"></i>Progressive overload programming</li>
+                        <li><i class="fas fa-check text-green-400 mr-2"></i>Proper form instruction</li>
+                        <li><i class="fas fa-check text-green-400 mr-2"></i>Injury prevention techniques</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gray-800 bg-opacity-50 p-6 sm:p-8 rounded-2xl hover-glow fade-in" style="animation-delay: 0.2s;">
+                    <div class="text-3xl sm:text-4xl mb-4 sm:mb-6 text-center">
+                        <i class="fas fa-band-aid text-yellow-400"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold mb-3 sm:mb-4 text-center gold-gradient">Resistance Bands</h3>
+                    <p class="text-gray-300 mb-4 sm:mb-6 text-center text-sm sm:text-base">
+                        Versatile, joint-friendly training perfect for home workouts and travel fitness routines.
+                    </p>
+                    <ul class="space-y-2 text-xs sm:text-sm">
+                        <li><i class="fas fa-check text-green-400 mr-2"></i>Portable workout solutions</li>
+                        <li><i class="fas fa-check text-green-400 mr-2"></i>Variable resistance training</li>
+                        <li><i class="fas fa-check text-green-400 mr-2"></i>Joint-friendly exercises</li>
+                        <li><i class="fas fa-check text-green-400 mr-2"></i>Full-body conditioning</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gray-800 bg-opacity-50 p-6 sm:p-8 rounded-2xl hover-glow fade-in sm:col-span-2 lg:col-span-1" style="animation-delay: 0.4s;">
+                    <div class="text-3xl sm:text-4xl mb-4 sm:mb-6 text-center">
+                        <i class="fas fa-running text-yellow-400"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold mb-3 sm:mb-4 text-center gold-gradient">Bodyweight Training</h3>
+                    <p class="text-gray-300 mb-4 sm:mb-6 text-center text-sm sm:text-base">
+                        Master your own bodyweight with calisthenics and functional movement patterns.
+                    </p>
+                    <ul class="space-y-2 text-xs sm:text-sm">
+                        <li><i class="fas fa-check text-green-400 mr-2"></i>No equipment required</li>
+                        <li><i class="fas fa-check text-green-400 mr-2"></i>Functional movement patterns</li>
+                        <li><i class="fas fa-check text-green-400 mr-2"></i>Core strength development</li>
+                        <li><i class="fas fa-check text-green-400 mr-2"></i>Flexibility & mobility</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 sm:mt-16 fade-in px-4" style="animation-delay: 0.6s;">
+                <button class="bg-gradient-to-r from-yellow-400 to-yellow-600 text-black px-8 sm:px-10 py-3 sm:py-4 rounded-full text-base sm:text-lg font-bold hover-glow transform transition-all duration-300 w-full sm:w-auto">
+                    Get Your Custom Program
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 sm:py-20 bg-gradient-to-b from-black to-gray-900">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12 sm:mb-16 fade-in">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6">
+                    Ready to <span class="gold-gradient">Transform?</span>
+                </h2>
+                <p class="text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto px-4">
+                    Don't hesitate to reach out via DM. Your fitness journey starts with a single message.
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <div class="fade-in">
+                    <div class="bg-gray-800 bg-opacity-50 p-6 sm:p-8 rounded-2xl hover-glow">
+                        <h3 class="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 gold-gradient">Connect With Me</h3>
+                        <div class="space-y-4 sm:space-y-6">
+                            <a href="#" class="flex items-center p-3 sm:p-4 bg-blue-600 bg-opacity-20 rounded-lg hover:bg-opacity-40 transition-all">
+                                <i class="fab fa-facebook-f text-blue-400 text-xl sm:text-2xl mr-3 sm:mr-4"></i>
+                                <div>
+                                    <div class="font-semibold text-sm sm:text-base">Facebook</div>
+                                    <div class="text-xs sm:text-sm text-gray-400">steven.hershkowitz.942</div>
+                                </div>
+                            </a>
+                            
+                            <a href="#" class="flex items-center p-3 sm:p-4 bg-purple-600 bg-opacity-20 rounded-lg hover:bg-opacity-40 transition-all">
+                                <i class="fab fa-instagram text-purple-400 text-xl sm:text-2xl mr-3 sm:mr-4"></i>
+                                <div>
+                                    <div class="font-semibold text-sm sm:text-base">Instagram</div>
+                                    <div class="text-xs sm:text-sm text-gray-400">Steve_MiddleKingdomFitness</div>
+                                </div>
+                            </a>
+                            
+                            <a href="#" class="flex items-center p-3 sm:p-4 bg-blue-400 bg-opacity-20 rounded-lg hover:bg-opacity-40 transition-all">
+                                <i class="fab fa-twitter text-blue-300 text-xl sm:text-2xl mr-3 sm:mr-4"></i>
+                                <div>
+                                    <div class="font-semibold text-sm sm:text-base">Twitter</div>
+                                    <div class="text-xs sm:text-sm text-gray-400">steve_mkf</div>
+                                </div>
+                            </a>
+                            
+                            <a href="#" class="flex items-center p-3 sm:p-4 bg-red-600 bg-opacity-20 rounded-lg hover:bg-opacity-40 transition-all">
+                                <i class="fab fa-youtube text-red-400 text-xl sm:text-2xl mr-3 sm:mr-4"></i>
+                                <div>
+                                    <div class="font-semibold text-sm sm:text-base">YouTube</div>
+                                    <div class="text-xs sm:text-sm text-gray-400">StevenHershkowitz</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-in" style="animation-delay: 0.3s;">
+                    <div class="bg-gradient-to-br from-yellow-400 to-yellow-600 p-6 sm:p-8 rounded-2xl text-black">
+                        <h3 class="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">Why Choose Me?</h3>
+                        <div class="space-y-3 sm:space-y-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-medal text-black mr-3 sm:mr-4 mt-1"></i>
+                                <div>
+                                    <div class="font-semibold text-sm sm:text-base">30+ Years Experience</div>
+                                    <div class="text-xs sm:text-sm opacity-80">Proven track record in fitness coaching</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i class="fas fa-users text-black mr-3 sm:mr-4 mt-1"></i>
+                                <div>
+                                    <div class="font-semibold text-sm sm:text-base">Client References Available</div>
+                                    <div class="text-xs sm:text-sm opacity-80">Real testimonials from satisfied clients</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i class="fas fa-laptop text-black mr-3 sm:mr-4 mt-1"></i>
+                                <div>
+                                    <div class="font-semibold text-sm sm:text-base">Online Training</div>
+                                    <div class="text-xs sm:text-sm opacity-80">Train from anywhere, anytime</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i class="fas fa-heart text-black mr-3 sm:mr-4 mt-1"></i>
+                                <div>
+                                    <div class="font-semibold text-sm sm:text-base">Personalized Approach</div>
+                                    <div class="text-xs sm:text-sm opacity-80">Every program tailored to your needs</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 sm:mt-8 text-center">
+                            <button class="bg-black text-yellow-400 px-6 sm:px-8 py-2 sm:py-3 rounded-full font-bold hover:bg-gray-800 transition-colors w-full sm:w-auto text-sm sm:text-base">
+                                Send Me a DM Today!
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-6 sm:py-8">
+        <div class="container mx-auto px-4 sm:px-6 text-center">
+            <div class="text-xl sm:text-2xl font-bold gold-gradient mb-3 sm:mb-4">Steven Hershkowitz</div>
+            <p class="text-gray-400 mb-3 sm:mb-4 text-sm sm:text-base">Transform Your Body, Transform Your Life</p>
+            <div class="flex justify-center space-x-4 sm:space-x-6">
+                <a href="#" class="text-gray-400 hover:text-yellow-400 transition-colors">
+                    <i class="fab fa-facebook-f text-lg sm:text-xl"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-yellow-400 transition-colors">
+                    <i class="fab fa-instagram text-lg sm:text-xl"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-yellow-400 transition-colors">
+                    <i class="fab fa-twitter text-lg sm:text-xl"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-yellow-400 transition-colors">
+                    <i class="fab fa-youtube text-lg sm:text-xl"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
+        const mobileMenuLinks = document.querySelectorAll('.mobile-menu-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        mobileMenuClose.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close mobile menu when clicking on links
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to navigation
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('bg-black', 'bg-opacity-90');
+            } else {
+                nav.classList.remove('bg-black', 'bg-opacity-90');
+            }
+        });
+    </script>
+</body>
+</html>
